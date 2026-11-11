@@ -31,6 +31,7 @@
     <string name="sound_marimba">마림바</string>
     <string name="sound_bell">벨</string>
     <string name="sound_digital">디지털</string>
+    <string name="sound_custom_choose">오디오 파일 선택</string>
     <!--  Notifications  -->
     <string name="notification_channel_name">Quick Timer 알림</string>
     <string name="notification_button_cancel">취소</string>
@@ -42,4 +43,5 @@
     <string name="error_timer_is_already_running">새 타이머를 시작하려면 실행 중인 타이머를 취소하세요.</string>
     <string name="error_cant_show_dialog">문제가 발생했습니다. 잠시 후 다시 시도하세요.</string>
     <string name="error_cant_start_timer_service">타이머를 시작할 수 없습니다. 잠시 후 다시 시도하세요.</string>
+    <string name="error_sound_import">이 오디오 파일은 사용할 수 없습니다. 다른 파일을 선택해 보세요.</string>
 </resources>

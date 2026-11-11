@@ -31,6 +31,7 @@
     <string name="sound_marimba">Marimba</string>
     <string name="sound_bell">Zil</string>
     <string name="sound_digital">Dijital</string>
+    <string name="sound_custom_choose">Ses dosyası seç</string>
     <!--  Notifications  -->
     <string name="notification_channel_name">Quick Timer bildirimleri</string>
     <string name="notification_button_cancel">İptal</string>
@@ -42,4 +43,5 @@
     <string name="error_timer_is_already_running">Yeni bir zamanlayıcı başlatmadan önce çalışan zamanlayıcıyı iptal edin.</string>
     <string name="error_cant_show_dialog">Bir sorun oluştu. Lütfen biraz sonra tekrar deneyin.</string>
     <string name="error_cant_start_timer_service">Zamanlayıcı başlatılamadı. Lütfen biraz sonra tekrar deneyin.</string>
+    <string name="error_sound_import">Bu ses dosyası kullanılamıyor. Başka bir dosya deneyin.</string>
 </resources>

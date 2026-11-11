@@ -31,6 +31,7 @@
     <string name="sound_marimba">Marimba</string>
     <string name="sound_bell">Chuông</string>
     <string name="sound_digital">Kỹ thuật số</string>
+    <string name="sound_custom_choose">Chọn tệp âm thanh</string>
     <!--  Notifications  -->
     <string name="notification_channel_name">Thông báo Quick Timer</string>
     <string name="notification_button_cancel">Hủy</string>
@@ -42,4 +43,5 @@
     <string name="error_timer_is_already_running">Hãy hủy bộ hẹn giờ đang chạy trước khi bắt đầu bộ hẹn giờ mới.</string>
     <string name="error_cant_show_dialog">Đã xảy ra lỗi. Vui lòng thử lại sau giây lát.</string>
     <string name="error_cant_start_timer_service">Không thể bắt đầu hẹn giờ. Vui lòng thử lại sau giây lát.</string>
+    <string name="error_sound_import">Không thể dùng tệp âm thanh này. Hãy thử tệp khác.</string>
 </resources>

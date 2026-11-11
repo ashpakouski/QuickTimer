@@ -31,6 +31,7 @@
     <string name="sound_marimba">Marimba</string>
     <string name="sound_bell">Cloche</string>
     <string name="sound_digital">Numérique</string>
+    <string name="sound_custom_choose">Choisir un fichier audio</string>
     <!--  Notifications  -->
     <string name="notification_channel_name">Notifications de Quick Timer</string>
     <string name="notification_button_cancel">Annuler</string>
@@ -42,4 +43,5 @@
     <string name="error_timer_is_already_running">Annulez le minuteur en cours avant d\'en démarrer un autre.</string>
     <string name="error_cant_show_dialog">Une erreur s\'est produite. Réessayez dans un instant.</string>
     <string name="error_cant_start_timer_service">Impossible de démarrer le minuteur. Réessayez dans un instant.</string>
+    <string name="error_sound_import">Impossible d\'utiliser ce fichier audio. Essayez-en un autre.</string>
 </resources>

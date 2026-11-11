@@ -6,12 +6,14 @@ import com.shpak.quicktimer.data.alarm.MediaPlayerAlarmPlayer
 import com.shpak.quicktimer.data.analytics.AnalyticsLoggerFactory
 import com.shpak.quicktimer.data.analytics.LoggingTimerStore
 import com.shpak.quicktimer.data.notification.AndroidNotificationPermission
+import com.shpak.quicktimer.data.onboarding.DefaultOnboardingRepository
 import com.shpak.quicktimer.di.Hub
 import com.shpak.quicktimer.domain.alarm.AlarmPlayer
 import com.shpak.quicktimer.domain.alarm.AlarmSettingsRepository
 import com.shpak.quicktimer.domain.alarm.SoundPreviewPlayer
 import com.shpak.quicktimer.domain.analytics.AnalyticsLogger
 import com.shpak.quicktimer.domain.notification.NotificationPermission
+import com.shpak.quicktimer.domain.onboarding.OnboardingRepository
 import com.shpak.quicktimer.presentation.TimerService
 import com.shpak.timer.android.AndroidTimerClock
 import com.shpak.timer.android.TimerAlarmScheduler
@@ -43,6 +45,7 @@ class QuickTimerApp : Application(), TimerStoreOwner {
         Hub.addFactory<AlarmPlayer> { MediaPlayerAlarmPlayer(this) }
         Hub.addFactory<SoundPreviewPlayer> { MediaPlayerAlarmPlayer(this) }
         Hub.addLazyInstance<NotificationPermission> { AndroidNotificationPermission(this) }
+        Hub.addLazyInstance<OnboardingRepository> { DefaultOnboardingRepository(this) }
 
         timerStore.dispatchTimeUp(applicationScope, AndroidTimerClock)
         timerStore.autoDismissRinging(applicationScope)

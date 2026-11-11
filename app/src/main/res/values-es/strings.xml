@@ -31,6 +31,7 @@
     <string name="sound_marimba">Marimba</string>
     <string name="sound_bell">Campana</string>
     <string name="sound_digital">Digital</string>
+    <string name="sound_custom_choose">Elegir archivo de audio</string>
     <!--  Notifications  -->
     <string name="notification_channel_name">Notificaciones de Quick Timer</string>
     <string name="notification_button_cancel">Cancelar</string>
@@ -42,4 +43,5 @@
     <string name="error_timer_is_already_running">Cancela el temporizador en curso antes de iniciar otro.</string>
     <string name="error_cant_show_dialog">Algo salió mal. Vuelve a intentarlo en un momento.</string>
     <string name="error_cant_start_timer_service">No se pudo iniciar el temporizador. Vuelve a intentarlo en un momento.</string>
+    <string name="error_sound_import">No se puede usar este archivo de audio. Prueba con otro.</string>
 </resources>

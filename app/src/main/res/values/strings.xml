@@ -37,6 +37,7 @@
     <string name="sound_marimba">Marimba</string>
     <string name="sound_bell">Bell</string>
     <string name="sound_digital">Digital</string>
+    <string name="sound_custom_choose">Choose audio file</string>
 
     <!--  Notifications  -->
     <string name="notification_channel_name">Quick Timer Notifications</string>
@@ -51,4 +52,19 @@
     <string name="error_timer_is_already_running">You have to cancel the running timer before starting a new one</string>
     <string name="error_cant_show_dialog">Something went wrong. Please try again in a moment.</string>
     <string name="error_cant_start_timer_service">Failed to start the timer. Please try again in a moment.</string>
+    <string name="error_sound_import">Can\'t use this audio file. Try another one.</string>
+
+    <!--  Onboarding  -->
+    <string name="onboarding_button_skip">Skip</string>
+    <string name="onboarding_button_continue">Continue</string>
+    <string name="onboarding_badge_premium">Premium</string>
+    <string name="onboarding_tile_title">Start a timer in one swipe</string>
+    <string name="onboarding_tile_message">Add the Quick Timer tile to Quick Settings and start a countdown from any screen.</string>
+    <string name="onboarding_notification_title">Control it without opening the app</string>
+    <string name="onboarding_notification_message">Pause, resume or cancel right from the notification. Your countdown is always a glance away.</string>
+    <string name="onboarding_floating_title">Keep the countdown in view</string>
+    <string name="onboarding_floating_message">A floating timer stays on top while you cook, read or watch.</string>
+    <string name="onboarding_sounds_title">Finish on your own sound</string>
+    <string name="onboarding_sounds_message">Pick any sound or song from your phone to play when time\'s up.</string>
+    <string name="onboarding_sounds_sample">Sunday Morning.mp3</string>
 </resources>
