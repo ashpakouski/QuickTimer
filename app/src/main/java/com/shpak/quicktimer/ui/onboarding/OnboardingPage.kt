@@ -10,6 +10,6 @@ internal enum class OnboardingPage(
 ) {
     TILE(R.string.onboarding_tile_title, R.string.onboarding_tile_message),
     NOTIFICATION(R.string.onboarding_notification_title, R.string.onboarding_notification_message),
-    FLOATING(R.string.onboarding_floating_title, R.string.onboarding_floating_message, isPremium = true),
-    SOUNDS(R.string.onboarding_sounds_title, R.string.onboarding_sounds_message, isPremium = true)
+    FLOATING_WINDOW(R.string.onboarding_floating_title, R.string.onboarding_floating_message, isPremium = true),
+    // SOUNDS(R.string.onboarding_sounds_title, R.string.onboarding_sounds_message, isPremium = true)
 }

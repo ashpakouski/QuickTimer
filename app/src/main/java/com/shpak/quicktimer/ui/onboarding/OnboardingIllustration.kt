@@ -84,18 +84,18 @@ internal fun OnboardingIllustration(
             when (page) {
                 OnboardingPage.TILE -> TileIllustration()
                 OnboardingPage.NOTIFICATION -> NotificationIllustration()
-                OnboardingPage.FLOATING -> FloatingIllustration()
-                OnboardingPage.SOUNDS -> SoundsIllustration()
+                OnboardingPage.FLOATING_WINDOW -> FloatingIllustration()
+                // OnboardingPage.SOUNDS -> SoundsIllustration()
             }
         }
 
-        if (page.isPremium) {
-            PremiumBadge(
-                modifier = Modifier
-                    .align(Alignment.TopStart)
-                    .padding(16.dp)
-            )
-        }
+//        if (page.isPremium) {
+//            PremiumBadge(
+//                modifier = Modifier
+//                    .align(Alignment.TopStart)
+//                    .padding(16.dp)
+//            )
+//        }
     }
 }
 
