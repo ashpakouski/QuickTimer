@@ -5,15 +5,22 @@ import com.shpak.quicktimer.data.alarm.DefaultAlarmSettingsRepository
 import com.shpak.quicktimer.data.alarm.MediaPlayerAlarmPlayer
 import com.shpak.quicktimer.data.analytics.AnalyticsLoggerFactory
 import com.shpak.quicktimer.data.analytics.LoggingTimerStore
+import com.shpak.quicktimer.data.config.FirebaseRemoteConfigRepository
 import com.shpak.quicktimer.data.notification.AndroidNotificationPermission
 import com.shpak.quicktimer.data.onboarding.DefaultOnboardingRepository
+import com.shpak.quicktimer.data.review.PlayAppReviewLauncher
+import com.shpak.quicktimer.data.usage.DefaultAppUsageRepository
+import com.shpak.quicktimer.data.usage.trackCompletedTimers
 import com.shpak.quicktimer.di.Hub
 import com.shpak.quicktimer.domain.alarm.AlarmPlayer
 import com.shpak.quicktimer.domain.alarm.AlarmSettingsRepository
 import com.shpak.quicktimer.domain.alarm.SoundPreviewPlayer
 import com.shpak.quicktimer.domain.analytics.AnalyticsLogger
+import com.shpak.quicktimer.domain.config.RemoteConfigRepository
 import com.shpak.quicktimer.domain.notification.NotificationPermission
 import com.shpak.quicktimer.domain.onboarding.OnboardingRepository
+import com.shpak.quicktimer.domain.review.AppReviewLauncher
+import com.shpak.quicktimer.domain.usage.AppUsageRepository
 import com.shpak.quicktimer.presentation.TimerService
 import com.shpak.timer.android.AndroidTimerClock
 import com.shpak.timer.android.TimerAlarmScheduler
@@ -46,9 +53,13 @@ class QuickTimerApp : Application(), TimerStoreOwner {
         Hub.addFactory<SoundPreviewPlayer> { MediaPlayerAlarmPlayer(this) }
         Hub.addLazyInstance<NotificationPermission> { AndroidNotificationPermission(this) }
         Hub.addLazyInstance<OnboardingRepository> { DefaultOnboardingRepository(this) }
+        Hub.addLazyInstance<AppUsageRepository> { DefaultAppUsageRepository(this) }
+        Hub.addLazyInstance<AppReviewLauncher> { PlayAppReviewLauncher(this, analytics) }
+        Hub.addLazyInstance<RemoteConfigRepository> { FirebaseRemoteConfigRepository() }
 
         timerStore.dispatchTimeUp(applicationScope, AndroidTimerClock)
         timerStore.autoDismissRinging(applicationScope)
+        timerStore.trackCompletedTimers(applicationScope, Hub.get<AppUsageRepository>())
 
         TimerAlarmScheduler(this).register(timerStore, applicationScope)
         TimerWakeLock(this, AndroidTimerClock).register(timerStore, applicationScope)

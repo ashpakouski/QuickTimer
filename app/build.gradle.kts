@@ -29,11 +29,13 @@ android {
     productFlavors {
         create("gplay") {
             dimension = "distribution"
+            buildConfigField("boolean", "IS_FOSS", "false")
         }
 
         // No Firebase, no INTERNET permission
         create("foss") {
             dimension = "distribution"
+            buildConfigField("boolean", "IS_FOSS", "true")
 
             configure<CrashlyticsExtension> {
                 mappingFileUploadEnabled = false
@@ -64,6 +66,7 @@ android {
     buildFeatures {
         viewBinding = true
         compose = true
+        buildConfig = true
     }
 
     testOptions {
@@ -109,6 +112,8 @@ dependencies {
     "gplayImplementation"(platform(libs.firebase.bom))
     "gplayImplementation"(libs.firebase.analytics)
     "gplayImplementation"(libs.firebase.crashlytics)
+    "gplayImplementation"(libs.firebase.config)
+    "gplayImplementation"(libs.play.review.ktx)
     // implementation(libs.androidx.lifecycle.service)
 
     testImplementation(platform(libs.junit.bom))

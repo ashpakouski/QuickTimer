@@ -84,7 +84,7 @@ internal fun OnboardingIllustration(
             when (page) {
                 OnboardingPage.TILE -> TileIllustration()
                 OnboardingPage.NOTIFICATION -> NotificationIllustration()
-                OnboardingPage.FLOATING_WINDOW -> FloatingIllustration()
+                // OnboardingPage.FLOATING_WINDOW -> FloatingIllustration()
                 // OnboardingPage.SOUNDS -> SoundsIllustration()
             }
         }

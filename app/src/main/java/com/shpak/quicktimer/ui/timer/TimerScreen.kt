@@ -1,6 +1,7 @@
 package com.shpak.quicktimer.ui.timer
 
 import android.content.res.Configuration
+import androidx.activity.compose.LocalActivity
 import androidx.compose.animation.Crossfade
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -18,7 +19,9 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
@@ -33,6 +36,8 @@ import com.shpak.quicktimer.core.designsystem.component.DismissButton
 import com.shpak.quicktimer.core.designsystem.component.StartPauseButton
 import com.shpak.quicktimer.core.designsystem.component.TonalActionButton
 import com.shpak.quicktimer.core.designsystem.theme.QuickTimerTheme
+import com.shpak.quicktimer.di.Hub
+import com.shpak.quicktimer.domain.review.AppReviewLauncher
 import com.shpak.quicktimer.ui.permission.NotificationPermissionSheet
 import com.shpak.quicktimer.ui.permission.rememberNotificationPermissionRequest
 import com.shpak.timer.core.Countdown
@@ -40,6 +45,7 @@ import com.shpak.timer.core.DismissMode
 import com.shpak.timer.core.TimerEvent
 import com.shpak.timer.core.TimerSettings
 import com.shpak.timer.core.TimerState
+import kotlinx.coroutines.flow.collectLatest
 import kotlin.time.Duration.Companion.minutes
 
 private val AddTimeMillis = 1.minutes.inWholeMilliseconds
@@ -51,6 +57,22 @@ fun TimerScreen(
 ) {
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
     val requestNotificationPermission = rememberNotificationPermissionRequest()
+    val activity = LocalActivity.current
+    val reviewLauncher = remember(activity) {
+        Hub.get<AppReviewLauncher>()
+    }
+
+    LaunchedEffect(viewModel) {
+        viewModel.event.collectLatest { event ->
+            when (event) {
+                TimerViewModel.Event.RequestReview -> if (activity != null) {
+                    if (reviewLauncher.launch(activity)) {
+                        viewModel.onReviewLaunched()
+                    }
+                }
+            }
+        }
+    }
 
     TimerScreen(
         uiState = uiState,

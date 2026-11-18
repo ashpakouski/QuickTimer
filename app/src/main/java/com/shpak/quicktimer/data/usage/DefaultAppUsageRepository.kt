@@ -6,6 +6,7 @@ import android.content.pm.PackageManager
 import android.os.Build
 import androidx.datastore.core.DataStore
 import androidx.datastore.preferences.core.Preferences
+import androidx.datastore.preferences.core.booleanPreferencesKey
 import androidx.datastore.preferences.core.edit
 import androidx.datastore.preferences.core.intPreferencesKey
 import androidx.datastore.preferences.core.longPreferencesKey
@@ -17,7 +18,9 @@ private const val FIRST_TRACKED_VERSION_CODE = 17L
 
 private val Context.appUsageDataStore: DataStore<Preferences> by preferencesDataStore("usage_preferences")
 private val KEY_APP_LAUNCH_COUNT = intPreferencesKey("app_launch_count")
+private val KEY_COMPLETED_TIMER_COUNT = intPreferencesKey("completed_timer_count")
 private val KEY_FIRST_VERSION_CODE = longPreferencesKey("first_version_code")
+private val KEY_HAS_REQUESTED_REVIEW = booleanPreferencesKey("has_requested_review")
 
 class DefaultAppUsageRepository(context: Context) : AppUsageRepository {
     private val dataStore = context.applicationContext.appUsageDataStore
@@ -31,6 +34,16 @@ class DefaultAppUsageRepository(context: Context) : AppUsageRepository {
     override suspend fun incrementAppLaunchCount() {
         dataStore.edit { preferences ->
             preferences[KEY_APP_LAUNCH_COUNT] = (preferences[KEY_APP_LAUNCH_COUNT] ?: 0) + 1
+        }
+    }
+
+    override suspend fun getCompletedTimerCount(): Int {
+        return dataStore.data.first()[KEY_COMPLETED_TIMER_COUNT] ?: 0
+    }
+
+    override suspend fun incrementCompletedTimerCount() {
+        dataStore.edit { preferences ->
+            preferences[KEY_COMPLETED_TIMER_COUNT] = (preferences[KEY_COMPLETED_TIMER_COUNT] ?: 0) + 1
         }
     }
 
@@ -48,6 +61,16 @@ class DefaultAppUsageRepository(context: Context) : AppUsageRepository {
                 preferences[KEY_FIRST_VERSION_CODE] = resolveFirstVersionCode()
             }
         }[KEY_FIRST_VERSION_CODE] ?: 0L
+    }
+
+    override suspend fun hasRequestedReview(): Boolean {
+        return dataStore.data.first()[KEY_HAS_REQUESTED_REVIEW] ?: false
+    }
+
+    override suspend fun setReviewRequested() {
+        dataStore.edit { preferences ->
+            preferences[KEY_HAS_REQUESTED_REVIEW] = true
+        }
     }
 
     private fun resolveFirstVersionCode(): Long {

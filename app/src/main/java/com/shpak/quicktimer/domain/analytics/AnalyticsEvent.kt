@@ -41,6 +41,8 @@ sealed class AnalyticsEvent(
 
     data object NotificationSettingsOpen : AnalyticsEvent("notification_settings_open")
 
+    data object ReviewPromptRequest : AnalyticsEvent("review_prompt_request")
+
     class ServiceTimeout(serviceName: String, fgsType: Int) : AnalyticsEvent(
         "service_timeout",
         mapOf(AnalyticsParam.NAME to serviceName, AnalyticsParam.VALUE to fgsType)
