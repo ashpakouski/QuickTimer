@@ -4,6 +4,7 @@ import android.app.Application
 import com.shpak.quicktimer.data.alarm.DefaultAlarmSettingsRepository
 import com.shpak.quicktimer.data.alarm.MediaPlayerAlarmPlayer
 import com.shpak.quicktimer.data.analytics.AnalyticsLoggerFactory
+import com.shpak.quicktimer.data.appearance.DefaultAppearanceSettingsRepository
 import com.shpak.quicktimer.data.analytics.LoggingTimerStore
 import com.shpak.quicktimer.data.config.FirebaseRemoteConfigRepository
 import com.shpak.quicktimer.data.notification.AndroidNotificationPermission
@@ -16,6 +17,7 @@ import com.shpak.quicktimer.domain.alarm.AlarmPlayer
 import com.shpak.quicktimer.domain.alarm.AlarmSettingsRepository
 import com.shpak.quicktimer.domain.alarm.SoundPreviewPlayer
 import com.shpak.quicktimer.domain.analytics.AnalyticsLogger
+import com.shpak.quicktimer.domain.appearance.AppearanceSettingsRepository
 import com.shpak.quicktimer.domain.config.RemoteConfigRepository
 import com.shpak.quicktimer.domain.notification.NotificationPermission
 import com.shpak.quicktimer.domain.onboarding.OnboardingRepository
@@ -49,6 +51,7 @@ class QuickTimerApp : Application(), TimerStoreOwner {
         Hub.addLazyInstance<AnalyticsLogger>(::analytics)
         Hub.addLazyInstance<TimerStore>(::timerStore)
         Hub.addLazyInstance<AlarmSettingsRepository> { DefaultAlarmSettingsRepository(this) }
+        Hub.addLazyInstance<AppearanceSettingsRepository> { DefaultAppearanceSettingsRepository(this) }
         Hub.addFactory<AlarmPlayer> { MediaPlayerAlarmPlayer(this) }
         Hub.addFactory<SoundPreviewPlayer> { MediaPlayerAlarmPlayer(this) }
         Hub.addLazyInstance<NotificationPermission> { AndroidNotificationPermission(this) }

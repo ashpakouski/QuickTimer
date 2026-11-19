@@ -25,6 +25,9 @@
     <!--  Settings  -->
     <string name="settings_title">Setelan</string>
     <string name="settings_section_sound">Suara</string>
+    <string name="settings_section_appearance">Tampilan</string>
+    <string name="settings_dynamic_color_title">Warna dinamis</string>
+    <string name="settings_dynamic_color_summary">Gunakan warna dari wallpaper Anda</string>
     <!--  Alarm sounds  -->
     <string name="sound_double_ping">Bip ganda</string>
     <string name="sound_chime">Lonceng</string>

@@ -25,6 +25,9 @@
     <!--  Settings  -->
     <string name="settings_title">設定</string>
     <string name="settings_section_sound">サウンド</string>
+    <string name="settings_section_appearance">外観</string>
+    <string name="settings_dynamic_color_title">ダイナミックカラー</string>
+    <string name="settings_dynamic_color_summary">壁紙の色を使用します</string>
     <!--  Alarm sounds  -->
     <string name="sound_double_ping">ダブルビープ</string>
     <string name="sound_chime">チャイム</string>

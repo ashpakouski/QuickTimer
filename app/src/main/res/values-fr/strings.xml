@@ -25,6 +25,9 @@
     <!--  Settings  -->
     <string name="settings_title">Paramètres</string>
     <string name="settings_section_sound">Son</string>
+    <string name="settings_section_appearance">Apparence</string>
+    <string name="settings_dynamic_color_title">Couleurs dynamiques</string>
+    <string name="settings_dynamic_color_summary">Utiliser les couleurs de votre fond d\'écran</string>
     <!--  Alarm sounds  -->
     <string name="sound_double_ping">Double bip</string>
     <string name="sound_chime">Carillon</string>

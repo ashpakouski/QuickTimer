@@ -25,6 +25,9 @@
     <!--  Settings  -->
     <string name="settings_title">सेटिंग</string>
     <string name="settings_section_sound">ध्वनि</string>
+    <string name="settings_section_appearance">दिखावट</string>
+    <string name="settings_dynamic_color_title">डायनैमिक रंग</string>
+    <string name="settings_dynamic_color_summary">अपने वॉलपेपर के रंगों का इस्तेमाल करें</string>
     <!--  Alarm sounds  -->
     <string name="sound_double_ping">दोहरी बीप</string>
     <string name="sound_chime">झंकार</string>

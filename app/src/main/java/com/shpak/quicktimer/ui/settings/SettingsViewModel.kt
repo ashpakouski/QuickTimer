@@ -1,14 +1,15 @@
 package com.shpak.quicktimer.ui.settings
 
+import android.os.Build
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.shpak.quicktimer.di.Hub
-import com.shpak.quicktimer.domain.alarm.AlarmSettings
 import com.shpak.quicktimer.domain.alarm.AlarmSettingsRepository
 import com.shpak.quicktimer.domain.alarm.AlarmSound
 import com.shpak.quicktimer.domain.alarm.SoundPreviewPlayer
 import com.shpak.quicktimer.domain.analytics.AnalyticsEvent
 import com.shpak.quicktimer.domain.analytics.AnalyticsLogger
+import com.shpak.quicktimer.domain.appearance.AppearanceSettingsRepository
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
@@ -18,6 +19,7 @@ import kotlinx.coroutines.launch
 
 class SettingsViewModel(
     private val alarmSettings: AlarmSettingsRepository = Hub.get<AlarmSettingsRepository>(),
+    private val appearanceSettings: AppearanceSettingsRepository = Hub.get<AppearanceSettingsRepository>(),
     private val previewPlayer: SoundPreviewPlayer = Hub.get<SoundPreviewPlayer>(),
     private val analytics: AnalyticsLogger = Hub.get<AnalyticsLogger>()
 ) : ViewModel() {
@@ -25,9 +27,15 @@ class SettingsViewModel(
 
     val uiState: StateFlow<SettingsUiState> = combine(
         alarmSettings.settings,
+        appearanceSettings.isDynamicColorEnabled,
         _previewingSound
-    ) { settings, previewingSound ->
-        settings.toUiState(previewingSound)
+    ) { settings, isDynamicColorEnabled, previewingSound ->
+        SettingsUiState(
+            selectedSound = settings.sound,
+            previewingSound = previewingSound,
+            isDynamicColorAvailable = Build.VERSION.SDK_INT >= Build.VERSION_CODES.S,
+            isDynamicColorEnabled = isDynamicColorEnabled
+        )
     }.stateIn(
         scope = viewModelScope,
         started = SharingStarted.WhileSubscribed(5_000),
@@ -39,6 +47,14 @@ class SettingsViewModel(
 
         viewModelScope.launch {
             alarmSettings.setSound(sound)
+        }
+    }
+
+    fun onDynamicColorToggle(isEnabled: Boolean) {
+        analytics.log(AnalyticsEvent.DynamicColorToggle(isEnabled))
+
+        viewModelScope.launch {
+            appearanceSettings.setDynamicColorEnabled(isEnabled)
         }
     }
 
@@ -67,8 +83,3 @@ class SettingsViewModel(
         stopPreview()
     }
 }
-
-private fun AlarmSettings.toUiState(previewingSound: AlarmSound?) = SettingsUiState(
-    selectedSound = sound,
-    previewingSound = previewingSound
-)

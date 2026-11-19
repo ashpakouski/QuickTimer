@@ -33,6 +33,7 @@ import androidx.compose.material3.LargeFlexibleTopAppBar
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.RadioButton
 import androidx.compose.material3.Scaffold
+import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.material3.ripple
@@ -72,6 +73,7 @@ fun SettingsScreen(
         uiState = uiState,
         onSoundSelect = viewModel::onSoundSelect,
         onPreviewToggle = viewModel::onPreviewToggle,
+        onDynamicColorToggle = viewModel::onDynamicColorToggle,
         onNavigateUp = onNavigateUp
     )
 }
@@ -81,6 +83,7 @@ private fun SettingsScreen(
     uiState: SettingsUiState,
     onSoundSelect: (AlarmSound) -> Unit,
     onPreviewToggle: (AlarmSound) -> Unit,
+    onDynamicColorToggle: (Boolean) -> Unit,
     onNavigateUp: () -> Unit
 ) {
     val scrollBehavior = TopAppBarDefaults.exitUntilCollapsedScrollBehavior()
@@ -115,6 +118,7 @@ private fun SettingsScreen(
             uiState = uiState,
             onSoundSelect = onSoundSelect,
             onPreviewToggle = onPreviewToggle,
+            onDynamicColorToggle = onDynamicColorToggle,
             contentPadding = innerPadding
         )
     }
@@ -125,9 +129,11 @@ private fun SettingsContent(
     uiState: SettingsUiState,
     onSoundSelect: (AlarmSound) -> Unit,
     onPreviewToggle: (AlarmSound) -> Unit,
+    onDynamicColorToggle: (Boolean) -> Unit,
     contentPadding: PaddingValues
 ) {
     Column(
+        verticalArrangement = Arrangement.spacedBy(16.dp),
         modifier = Modifier
             .fillMaxSize()
             .verticalScroll(rememberScrollState())
@@ -147,6 +153,17 @@ private fun SettingsContent(
                 onSelect = onSoundSelect,
                 onPreviewToggle = onPreviewToggle
             )
+        }
+
+        if (uiState.isDynamicColorAvailable) {
+            SettingsSection(
+                title = stringResource(R.string.settings_section_appearance)
+            ) {
+                DynamicColorRow(
+                    isEnabled = uiState.isDynamicColorEnabled,
+                    onToggle = onDynamicColorToggle
+                )
+            }
         }
     }
 }
@@ -351,12 +368,72 @@ private fun SoundPreviewButton(
 }
 
 @Composable
+private fun DynamicColorRow(
+    isEnabled: Boolean,
+    onToggle: (Boolean) -> Unit
+) {
+    val haptics = LocalHapticFeedback.current
+
+    Row(
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(16.dp),
+        modifier = Modifier
+            .fillMaxWidth()
+            .heightIn(min = SoundRowMinHeight + SoundListSpacing * 2)
+            .clip(SoundListShape)
+            .background(MaterialTheme.colorScheme.surfaceContainer)
+            .toggleable(
+                value = isEnabled,
+                role = Role.Switch,
+                onValueChange = { isChecked ->
+                    haptics.performHapticFeedback(
+                        if (isChecked) {
+                            HapticFeedbackType.ToggleOn
+                        } else {
+                            HapticFeedbackType.ToggleOff
+                        }
+                    )
+                    onToggle(isChecked)
+                }
+            )
+            .padding(
+                horizontal = 20.dp,
+                vertical = 12.dp
+            )
+    ) {
+        Column(
+            modifier = Modifier.weight(1f)
+        ) {
+            Text(
+                text = stringResource(R.string.settings_dynamic_color_title),
+                style = MaterialTheme.typography.bodyLarge,
+                color = MaterialTheme.colorScheme.onSurface
+            )
+            Text(
+                text = stringResource(R.string.settings_dynamic_color_summary),
+                style = MaterialTheme.typography.bodyMedium,
+                color = MaterialTheme.colorScheme.onSurfaceVariant
+            )
+        }
+
+        Switch(
+            checked = isEnabled,
+            onCheckedChange = null
+        )
+    }
+}
+
+@Composable
 private fun SettingsScreenPreview(darkTheme: Boolean = false) =
     QuickTimerTheme(darkTheme = darkTheme) {
         SettingsScreen(
-            uiState = SettingsUiState(previewingSound = AlarmSound.CHIME),
+            uiState = SettingsUiState(
+                previewingSound = AlarmSound.CHIME,
+                isDynamicColorAvailable = true
+            ),
             onSoundSelect = {},
             onPreviewToggle = {},
+            onDynamicColorToggle = {},
             onNavigateUp = {}
         )
     }

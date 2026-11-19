@@ -25,6 +25,9 @@
     <!--  Settings  -->
     <string name="settings_title">Ayarlar</string>
     <string name="settings_section_sound">Ses</string>
+    <string name="settings_section_appearance">Görünüm</string>
+    <string name="settings_dynamic_color_title">Dinamik renk</string>
+    <string name="settings_dynamic_color_summary">Duvar kağıdınızın renklerini kullanın</string>
     <!--  Alarm sounds  -->
     <string name="sound_double_ping">Çift bip</string>
     <string name="sound_chime">Çan sesi</string>

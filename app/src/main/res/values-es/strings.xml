@@ -25,6 +25,9 @@
     <!--  Settings  -->
     <string name="settings_title">Configuración</string>
     <string name="settings_section_sound">Sonido</string>
+    <string name="settings_section_appearance">Apariencia</string>
+    <string name="settings_dynamic_color_title">Color dinámico</string>
+    <string name="settings_dynamic_color_summary">Usar los colores de tu fondo de pantalla</string>
     <!--  Alarm sounds  -->
     <string name="sound_double_ping">Doble tono</string>
     <string name="sound_chime">Campanilla</string>

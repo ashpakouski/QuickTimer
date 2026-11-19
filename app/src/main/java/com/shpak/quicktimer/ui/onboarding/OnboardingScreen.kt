@@ -24,8 +24,11 @@ import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.rememberUpdatedState
+import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -40,13 +43,22 @@ import kotlinx.coroutines.launch
 
 @Composable
 fun OnboardingScreen(
-    onFinish: () -> Unit
+    onPageView: (pageIndex: Int) -> Unit,
+    onSkip: (pageIndex: Int) -> Unit,
+    onComplete: () -> Unit
 ) {
     val pages = OnboardingPage.entries
     val pagerState = rememberPagerState(
         pageCount = pages::size
     )
     val scope = rememberCoroutineScope()
+    val currentOnPageView by rememberUpdatedState(onPageView)
+
+    LaunchedEffect(pagerState) {
+        snapshotFlow { pagerState.settledPage }.collect { pageIndex ->
+            currentOnPageView(pageIndex)
+        }
+    }
 
     BackHandler(
         enabled = pagerState.currentPage > 0
@@ -62,7 +74,10 @@ fun OnboardingScreen(
             .systemBarsPadding()
     ) {
         TextButton(
-            onClick = onFinish,
+            onClick = {
+                val pageIndex = pagerState.currentPage
+                onSkip(pageIndex)
+            },
             modifier = Modifier
                 .align(Alignment.End)
                 .padding(horizontal = 12.dp, vertical = 8.dp)
@@ -95,7 +110,7 @@ fun OnboardingScreen(
         PrimaryButton(
             onClick = {
                 if (pagerState.currentPage == pages.lastIndex) {
-                    onFinish()
+                    onComplete()
                 } else {
                     scope.launch {
                         pagerState.animateScrollToPage(pagerState.currentPage + 1)
@@ -191,7 +206,11 @@ private fun PageIndicator(
 private fun OnboardingScreenPreview(darkTheme: Boolean = false) =
     QuickTimerTheme(darkTheme = darkTheme) {
         Surface(color = MaterialTheme.colorScheme.background) {
-            OnboardingScreen(onFinish = {})
+            OnboardingScreen(
+                onPageView = { _ -> },
+                onSkip = { _ -> },
+                onComplete = {}
+            )
         }
     }
 

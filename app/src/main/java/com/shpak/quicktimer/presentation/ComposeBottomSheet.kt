@@ -21,14 +21,20 @@ import androidx.compose.material3.BottomSheetDefaults
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Surface
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.ComposeView
 import androidx.core.graphics.drawable.toDrawable
 import androidx.core.view.WindowCompat
 import com.shpak.quicktimer.core.designsystem.theme.QuickTimerTheme
+import com.shpak.quicktimer.di.Hub
+import com.shpak.quicktimer.domain.appearance.AppearanceSettingsRepository
 
 abstract class ComposeBottomSheet(context: Context) : ComponentDialog(context) {
+    private val appearanceSettings = Hub.get<AppearanceSettingsRepository>()
+
     init {
         requestWindowFeature(Window.FEATURE_NO_TITLE)
     }
@@ -37,11 +43,18 @@ abstract class ComposeBottomSheet(context: Context) : ComponentDialog(context) {
         setContentView(
             ComposeView(context).apply {
                 setContent {
-                    QuickTimerTheme {
-                        BottomSheetLayout(
-                            onDismissRequest = ::cancel,
-                            content = content
-                        )
+                    val isDynamicColorEnabled by appearanceSettings.isDynamicColorEnabled
+                        .collectAsState(initial = null)
+
+                    isDynamicColorEnabled?.let { isEnabled ->
+                        QuickTimerTheme(
+                            dynamicColor = isEnabled
+                        ) {
+                            BottomSheetLayout(
+                                onDismissRequest = ::cancel,
+                                content = content
+                            )
+                        }
                     }
                 }
             }
@@ -94,19 +107,19 @@ private fun BottomSheetLayout(
                 .statusBarsPadding()
                 .widthIn(max = BottomSheetDefaults.SheetMaxWidth)
                 .fillMaxWidth()
-                // .onSizeChanged { size ->
-                //     sheetState.updateAnchors(
-                //         DraggableAnchors {
-                //             SheetAnchor.Expanded at 0f
-                //             SheetAnchor.Hidden at size.height.toFloat()
-                //         }
-                //     )
-                // }
-                // .offset {
-                //     val offset = sheetState.offset.takeUnless { value -> value.isNaN() } ?: 0f
-                //     IntOffset(x = 0, y = offset.roundToInt())
-                // }
-                // .nestedScroll(nestedScrollConnection)
+            // .onSizeChanged { size ->
+            //     sheetState.updateAnchors(
+            //         DraggableAnchors {
+            //             SheetAnchor.Expanded at 0f
+            //             SheetAnchor.Hidden at size.height.toFloat()
+            //         }
+            //     )
+            // }
+            // .offset {
+            //     val offset = sheetState.offset.takeUnless { value -> value.isNaN() } ?: 0f
+            //     IntOffset(x = 0, y = offset.roundToInt())
+            // }
+            // .nestedScroll(nestedScrollConnection)
         ) {
             Column(
                 horizontalAlignment = Alignment.CenterHorizontally,

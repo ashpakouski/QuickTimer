@@ -25,6 +25,9 @@
     <!--  Settings  -->
     <string name="settings_title">Configurações</string>
     <string name="settings_section_sound">Som</string>
+    <string name="settings_section_appearance">Aparência</string>
+    <string name="settings_dynamic_color_title">Cores dinâmicas</string>
+    <string name="settings_dynamic_color_summary">Usar as cores do seu plano de fundo</string>
     <!--  Alarm sounds  -->
     <string name="sound_double_ping">Toque duplo</string>
     <string name="sound_chime">Carrilhão</string>

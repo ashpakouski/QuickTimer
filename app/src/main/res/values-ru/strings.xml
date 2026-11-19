@@ -25,6 +25,9 @@
     <!--  Settings  -->
     <string name="settings_title">Настройки</string>
     <string name="settings_section_sound">Звук</string>
+    <string name="settings_section_appearance">Оформление</string>
+    <string name="settings_dynamic_color_title">Динамические цвета</string>
+    <string name="settings_dynamic_color_summary">Использовать цвета обоев</string>
     <!--  Alarm sounds  -->
     <string name="sound_double_ping">Двойной сигнал</string>
     <string name="sound_chime">Перезвон</string>

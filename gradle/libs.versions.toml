@@ -2,6 +2,7 @@
 agp = "9.4.1"
 kotlin = "2.3.20"
 coreKtx = "1.19.0"
+coreSplashscreen = "1.2.0"
 appcompat = "1.8.0"
 material = "1.14.0"
 constraintlayout = "2.2.1"
@@ -20,6 +21,7 @@ playReview = "2.0.2"
 
 [libraries]
 androidx-core-ktx = { group = "androidx.core", name = "core-ktx", version.ref = "coreKtx" }
+androidx-core-splashscreen = { group = "androidx.core", name = "core-splashscreen", version.ref = "coreSplashscreen" }
 androidx-appcompat = { group = "androidx.appcompat", name = "appcompat", version.ref = "appcompat" }
 material = { group = "com.google.android.material", name = "material", version.ref = "material" }
 androidx-constraintlayout = { group = "androidx.constraintlayout", name = "constraintlayout", version.ref = "constraintlayout" }

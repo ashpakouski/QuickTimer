@@ -25,6 +25,9 @@
     <!--  Settings  -->
     <string name="settings_title">Einstellungen</string>
     <string name="settings_section_sound">Ton</string>
+    <string name="settings_section_appearance">Darstellung</string>
+    <string name="settings_dynamic_color_title">Dynamische Farben</string>
+    <string name="settings_dynamic_color_summary">Farben deines Hintergrundbilds verwenden</string>
     <!--  Alarm sounds  -->
     <string name="sound_double_ping">Doppelton</string>
     <string name="sound_chime">Glockenspiel</string>

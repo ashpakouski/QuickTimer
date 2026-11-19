@@ -30,6 +30,9 @@
     <!--  Settings  -->
     <string name="settings_title">Settings</string>
     <string name="settings_section_sound">Sound</string>
+    <string name="settings_section_appearance">Appearance</string>
+    <string name="settings_dynamic_color_title">Dynamic color</string>
+    <string name="settings_dynamic_color_summary">Use colors from your wallpaper</string>
 
     <!--  Alarm sounds  -->
     <string name="sound_double_ping">Double ping</string>

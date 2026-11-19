@@ -32,6 +32,30 @@ sealed class AnalyticsEvent(
         params = mapOf(AnalyticsParam.VALUE to sound.id)
     )
 
+    data object SplashShow : AnalyticsEvent("splash_show")
+
+    class SplashDismiss(destination: String, durationMillis: Long) : AnalyticsEvent(
+        "splash_dismiss",
+        mapOf(AnalyticsParam.NAME to destination, AnalyticsParam.DURATION to durationMillis)
+    )
+
+    class DynamicColorToggle(isEnabled: Boolean) : AnalyticsEvent(
+        name = "dynamic_color_toggle",
+        params = mapOf(AnalyticsParam.VALUE to "$isEnabled")
+    )
+
+    class OnboardingPageView(pageName: String, pageIndex: Int) : AnalyticsEvent(
+        "onboarding_page_view",
+        mapOf(AnalyticsParam.NAME to pageName, AnalyticsParam.VALUE to pageIndex)
+    )
+
+    class OnboardingSkip(pageName: String, pageIndex: Int) : AnalyticsEvent(
+        "onboarding_skip",
+        mapOf(AnalyticsParam.NAME to pageName, AnalyticsParam.VALUE to pageIndex)
+    )
+
+    data object OnboardingComplete : AnalyticsEvent("onboarding_complete")
+
     data object NotificationRationaleShow : AnalyticsEvent("notification_rationale_show")
 
     class NotificationPermissionResult(isGranted: Boolean) : AnalyticsEvent(

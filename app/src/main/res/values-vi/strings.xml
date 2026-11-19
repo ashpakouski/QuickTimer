@@ -25,6 +25,9 @@
     <!--  Settings  -->
     <string name="settings_title">Cài đặt</string>
     <string name="settings_section_sound">Âm thanh</string>
+    <string name="settings_section_appearance">Giao diện</string>
+    <string name="settings_dynamic_color_title">Màu động</string>
+    <string name="settings_dynamic_color_summary">Sử dụng màu từ hình nền của bạn</string>
     <!--  Alarm sounds  -->
     <string name="sound_double_ping">Bíp đôi</string>
     <string name="sound_chime">Chuông ngân</string>

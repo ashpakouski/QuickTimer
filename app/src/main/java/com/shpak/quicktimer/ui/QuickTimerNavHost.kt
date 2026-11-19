@@ -2,10 +2,7 @@ package com.shpak.quicktimer.ui
 
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
-import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Modifier
 import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.compose.NavHost
@@ -14,13 +11,11 @@ import androidx.navigation.compose.rememberNavController
 import com.shpak.quicktimer.di.Hub
 import com.shpak.quicktimer.domain.analytics.AnalyticsEvent
 import com.shpak.quicktimer.domain.analytics.AnalyticsLogger
-import com.shpak.quicktimer.domain.onboarding.OnboardingRepository
 import com.shpak.quicktimer.ui.onboarding.OnboardingScreen
 import com.shpak.quicktimer.ui.settings.SettingsScreen
 import com.shpak.quicktimer.ui.settings.SettingsViewModel
 import com.shpak.quicktimer.ui.timer.TimerScreen
 import com.shpak.quicktimer.ui.timer.TimerViewModel
-import kotlinx.coroutines.launch
 import kotlinx.serialization.Serializable
 
 @Serializable
@@ -33,19 +28,20 @@ private data object TimerRoute
 private data object SettingsRoute
 
 @Composable
-fun QuickTimerNavHost(modifier: Modifier = Modifier) {
-    val onboardingRepository = remember { Hub.get<OnboardingRepository>() }
-    val isOnboardingCompleted by produceState<Boolean?>(initialValue = null) {
-        value = onboardingRepository.isCompleted()
-    }
-    val startDestination = if (isOnboardingCompleted == true) {
-        TimerRoute
-    } else {
-        OnboardingRoute
+fun QuickTimerNavHost(
+    isOnboardingCompleted: Boolean,
+    onOnboardingFinish: () -> Unit,
+    modifier: Modifier = Modifier
+) {
+    val startDestination = remember {
+        if (isOnboardingCompleted) {
+            TimerRoute
+        } else {
+            OnboardingRoute
+        }
     }
 
     val navController = rememberNavController()
-    val scope = rememberCoroutineScope()
 
     NavHost(
         navController = navController,
@@ -54,17 +50,29 @@ fun QuickTimerNavHost(modifier: Modifier = Modifier) {
     ) {
         composable<OnboardingRoute> {
             LogScreenView("onboarding")
-            OnboardingScreen(
-                onFinish = {
-                    scope.launch {
-                        onboardingRepository.setCompleted()
-                    }
 
-                    navController.navigate(TimerRoute) {
-                        popUpTo<OnboardingRoute> {
-                            inclusive = true
-                        }
+            val analytics = remember { Hub.get<AnalyticsLogger>() }
+            val finishOnboarding = {
+                onOnboardingFinish()
+
+                navController.navigate(TimerRoute) {
+                    popUpTo<OnboardingRoute> {
+                        inclusive = true
                     }
+                }
+            }
+
+            OnboardingScreen(
+                onPageView = { pageIndex ->
+                    analytics.log(AnalyticsEvent.OnboardingPageView(pageIndex))
+                },
+                onSkip = { pageIndex ->
+                    analytics.log(AnalyticsEvent.OnboardingSkip(pageIndex))
+                    finishOnboarding()
+                },
+                onComplete = {
+                    analytics.log(AnalyticsEvent.OnboardingComplete)
+                    finishOnboarding()
                 }
             )
         }

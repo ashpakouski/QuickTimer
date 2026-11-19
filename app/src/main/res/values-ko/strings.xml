@@ -25,6 +25,9 @@
     <!--  Settings  -->
     <string name="settings_title">설정</string>
     <string name="settings_section_sound">소리</string>
+    <string name="settings_section_appearance">모양</string>
+    <string name="settings_dynamic_color_title">동적 색상</string>
+    <string name="settings_dynamic_color_summary">배경화면의 색상 사용</string>
     <!--  Alarm sounds  -->
     <string name="sound_double_ping">두 번 울림</string>
     <string name="sound_chime">차임</string>
