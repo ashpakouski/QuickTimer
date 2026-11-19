@@ -47,4 +47,17 @@
     <string name="error_cant_show_dialog">Bir sorun oluştu. Lütfen biraz sonra tekrar deneyin.</string>
     <string name="error_cant_start_timer_service">Zamanlayıcı başlatılamadı. Lütfen biraz sonra tekrar deneyin.</string>
     <string name="error_sound_import">Bu ses dosyası kullanılamıyor. Başka bir dosya deneyin.</string>
+    <!--  Onboarding  -->
+    <string name="onboarding_button_skip">Atla</string>
+    <string name="onboarding_button_continue">Devam</string>
+    <string name="onboarding_badge_premium">Premium</string>
+    <string name="onboarding_tile_title">Tek kaydırmayla zamanlayıcı başlatın</string>
+    <string name="onboarding_tile_message">Quick Timer kutucuğunu Hızlı Ayarlar\'a ekleyin ve her ekrandan geri sayım başlatın.</string>
+    <string name="onboarding_notification_title">Uygulamayı açmadan kontrol edin</string>
+    <string name="onboarding_notification_message">Doğrudan bildirimden duraklatın, sürdürün veya iptal edin. Geri sayımı her an bir bakışta görün.</string>
+    <string name="onboarding_floating_title">Geri sayım hep gözünüzün önünde</string>
+    <string name="onboarding_floating_message">Yemek yaparken, okurken veya izlerken kayan zamanlayıcı her zaman üstte kalır.</string>
+    <string name="onboarding_sounds_title">Kendi sesinizle bitirin</string>
+    <string name="onboarding_sounds_message">Süre dolduğunda çalması için telefonunuzdan istediğiniz sesi veya şarkıyı seçin.</string>
+    <string name="onboarding_sounds_sample">Pazar Sabahı.mp3</string>
 </resources>

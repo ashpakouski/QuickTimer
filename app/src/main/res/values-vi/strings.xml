@@ -47,4 +47,17 @@
     <string name="error_cant_show_dialog">Đã xảy ra lỗi. Vui lòng thử lại sau giây lát.</string>
     <string name="error_cant_start_timer_service">Không thể bắt đầu hẹn giờ. Vui lòng thử lại sau giây lát.</string>
     <string name="error_sound_import">Không thể dùng tệp âm thanh này. Hãy thử tệp khác.</string>
+    <!--  Onboarding  -->
+    <string name="onboarding_button_skip">Bỏ qua</string>
+    <string name="onboarding_button_continue">Tiếp tục</string>
+    <string name="onboarding_badge_premium">Cao cấp</string>
+    <string name="onboarding_tile_title">Hẹn giờ chỉ với một lần vuốt</string>
+    <string name="onboarding_tile_message">Thêm ô Quick Timer vào Cài đặt nhanh để bắt đầu đếm ngược từ bất kỳ màn hình nào.</string>
+    <string name="onboarding_notification_title">Điều khiển mà không cần mở ứng dụng</string>
+    <string name="onboarding_notification_message">Tạm dừng, tiếp tục hoặc hủy ngay từ thông báo. Thời gian đếm ngược luôn trong tầm mắt.</string>
+    <string name="onboarding_floating_title">Luôn thấy thời gian đếm ngược</string>
+    <string name="onboarding_floating_message">Bộ hẹn giờ nổi luôn hiển thị trên cùng khi bạn nấu ăn, đọc sách hay xem video.</string>
+    <string name="onboarding_sounds_title">Kết thúc bằng âm thanh của riêng bạn</string>
+    <string name="onboarding_sounds_message">Chọn bất kỳ âm thanh hay bài hát nào trên điện thoại để phát khi hết giờ.</string>
+    <string name="onboarding_sounds_sample">Sáng Chủ Nhật.mp3</string>
 </resources>

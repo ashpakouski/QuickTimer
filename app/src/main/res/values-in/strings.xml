@@ -47,4 +47,17 @@
     <string name="error_cant_show_dialog">Terjadi kesalahan. Coba lagi sebentar.</string>
     <string name="error_cant_start_timer_service">Timer tidak dapat dimulai. Coba lagi sebentar.</string>
     <string name="error_sound_import">File audio ini tidak dapat digunakan. Coba file lain.</string>
+    <!--  Onboarding  -->
+    <string name="onboarding_button_skip">Lewati</string>
+    <string name="onboarding_button_continue">Lanjutkan</string>
+    <string name="onboarding_badge_premium">Premium</string>
+    <string name="onboarding_tile_title">Mulai timer dengan sekali geser</string>
+    <string name="onboarding_tile_message">Tambahkan Quick Timer ke Setelan Cepat dan mulai hitung mundur dari layar mana pun.</string>
+    <string name="onboarding_notification_title">Kontrol tanpa membuka aplikasi</string>
+    <string name="onboarding_notification_message">Jeda, lanjutkan, atau batalkan langsung dari notifikasi. Hitung mundur selalu mudah dilihat.</string>
+    <string name="onboarding_floating_title">Hitung mundur selalu terlihat</string>
+    <string name="onboarding_floating_message">Timer mengambang tetap tampil di atas saat Anda memasak, membaca, atau menonton.</string>
+    <string name="onboarding_sounds_title">Akhiri dengan suara pilihan Anda</string>
+    <string name="onboarding_sounds_message">Pilih suara atau lagu apa pun dari ponsel Anda untuk diputar saat waktu habis.</string>
+    <string name="onboarding_sounds_sample">Minggu Pagi.mp3</string>
 </resources>

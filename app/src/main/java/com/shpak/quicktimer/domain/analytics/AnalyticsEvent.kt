@@ -44,15 +44,11 @@ sealed class AnalyticsEvent(
         params = mapOf(AnalyticsParam.VALUE to "$isEnabled")
     )
 
-    class OnboardingPageView(pageName: String, pageIndex: Int) : AnalyticsEvent(
-        "onboarding_page_view",
-        mapOf(AnalyticsParam.NAME to pageName, AnalyticsParam.VALUE to pageIndex)
-    )
+    class OnboardingPageView(pageIndex: Int) :
+        AnalyticsEvent("onboarding_page_view", mapOf(AnalyticsParam.VALUE to pageIndex))
 
-    class OnboardingSkip(pageName: String, pageIndex: Int) : AnalyticsEvent(
-        "onboarding_skip",
-        mapOf(AnalyticsParam.NAME to pageName, AnalyticsParam.VALUE to pageIndex)
-    )
+    class OnboardingSkip(pageIndex: Int) :
+        AnalyticsEvent("onboarding_skip", mapOf(AnalyticsParam.VALUE to pageIndex))
 
     data object OnboardingComplete : AnalyticsEvent("onboarding_complete")
 

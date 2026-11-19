@@ -47,4 +47,17 @@
     <string name="error_cant_show_dialog">Une erreur s\'est produite. Réessayez dans un instant.</string>
     <string name="error_cant_start_timer_service">Impossible de démarrer le minuteur. Réessayez dans un instant.</string>
     <string name="error_sound_import">Impossible d\'utiliser ce fichier audio. Essayez-en un autre.</string>
+    <!--  Onboarding  -->
+    <string name="onboarding_button_skip">Passer</string>
+    <string name="onboarding_button_continue">Continuer</string>
+    <string name="onboarding_badge_premium">Premium</string>
+    <string name="onboarding_tile_title">Un minuteur en un seul geste</string>
+    <string name="onboarding_tile_message">Ajoutez Quick Timer aux Réglages rapides et lancez un compte à rebours depuis n\'importe quel écran.</string>
+    <string name="onboarding_notification_title">Contrôlez-le sans ouvrir l\'appli</string>
+    <string name="onboarding_notification_message">Mettez en pause, reprenez ou annulez depuis la notification. Votre compte à rebours reste sous vos yeux.</string>
+    <string name="onboarding_floating_title">Gardez le minuteur en vue</string>
+    <string name="onboarding_floating_message">Un minuteur flottant reste au premier plan pendant que vous cuisinez, lisez ou regardez une vidéo.</string>
+    <string name="onboarding_sounds_title">Terminez sur le son de votre choix</string>
+    <string name="onboarding_sounds_message">Choisissez n\'importe quel son ou morceau de votre téléphone à jouer quand le temps est écoulé.</string>
+    <string name="onboarding_sounds_sample">Dimanche matin.mp3</string>
 </resources>

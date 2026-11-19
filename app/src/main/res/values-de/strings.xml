@@ -47,4 +47,17 @@
     <string name="error_cant_show_dialog">Etwas ist schiefgelaufen. Versuche es gleich noch einmal.</string>
     <string name="error_cant_start_timer_service">Der Timer konnte nicht gestartet werden. Versuche es gleich noch einmal.</string>
     <string name="error_sound_import">Diese Audiodatei kann nicht verwendet werden. Versuche eine andere.</string>
+    <!--  Onboarding  -->
+    <string name="onboarding_button_skip">Überspringen</string>
+    <string name="onboarding_button_continue">Weiter</string>
+    <string name="onboarding_badge_premium">Premium</string>
+    <string name="onboarding_tile_title">Timer mit einem Wisch starten</string>
+    <string name="onboarding_tile_message">Füge die Quick Timer-Kachel zu den Schnelleinstellungen hinzu und starte einen Countdown auf jedem Bildschirm.</string>
+    <string name="onboarding_notification_title">Steuern, ohne die App zu öffnen</string>
+    <string name="onboarding_notification_message">Pausiere, setze fort oder brich ab – direkt in der Benachrichtigung. Dein Countdown ist immer nur einen Blick entfernt.</string>
+    <string name="onboarding_floating_title">Den Countdown immer im Blick</string>
+    <string name="onboarding_floating_message">Ein schwebender Timer bleibt im Vordergrund, während du kochst, liest oder Videos schaust.</string>
+    <string name="onboarding_sounds_title">Dein eigener Sound zum Schluss</string>
+    <string name="onboarding_sounds_message">Wähle einen beliebigen Ton oder Song von deinem Smartphone, der abgespielt wird, wenn die Zeit abgelaufen ist.</string>
+    <string name="onboarding_sounds_sample">Sonntagmorgen.mp3</string>
 </resources>

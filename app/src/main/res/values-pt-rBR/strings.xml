@@ -47,4 +47,17 @@
     <string name="error_cant_show_dialog">Algo deu errado. Tente novamente em instantes.</string>
     <string name="error_cant_start_timer_service">Não foi possível iniciar o temporizador. Tente novamente em instantes.</string>
     <string name="error_sound_import">Não é possível usar este arquivo de áudio. Tente outro.</string>
+    <!--  Onboarding  -->
+    <string name="onboarding_button_skip">Pular</string>
+    <string name="onboarding_button_continue">Continuar</string>
+    <string name="onboarding_badge_premium">Premium</string>
+    <string name="onboarding_tile_title">Inicie o temporizador com um gesto</string>
+    <string name="onboarding_tile_message">Adicione o bloco do Quick Timer às Configurações rápidas e inicie uma contagem regressiva em qualquer tela.</string>
+    <string name="onboarding_notification_title">Controle sem abrir o app</string>
+    <string name="onboarding_notification_message">Pause, retome ou cancele direto pela notificação. Sua contagem regressiva fica sempre à vista.</string>
+    <string name="onboarding_floating_title">A contagem sempre à vista</string>
+    <string name="onboarding_floating_message">Um temporizador flutuante fica sobre a tela enquanto você cozinha, lê ou vê vídeos.</string>
+    <string name="onboarding_sounds_title">Termine com o seu som</string>
+    <string name="onboarding_sounds_message">Escolha qualquer som ou música do seu celular para tocar quando o tempo acabar.</string>
+    <string name="onboarding_sounds_sample">Domingo de Manhã.mp3</string>
 </resources>

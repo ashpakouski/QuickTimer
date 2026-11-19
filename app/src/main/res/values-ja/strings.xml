@@ -47,4 +47,17 @@
     <string name="error_cant_show_dialog">問題が発生しました。しばらくしてからもう一度お試しください。</string>
     <string name="error_cant_start_timer_service">タイマーを開始できませんでした。しばらくしてからもう一度お試しください。</string>
     <string name="error_sound_import">このオーディオファイルは使用できません。別のファイルをお試しください。</string>
+    <!--  Onboarding  -->
+    <string name="onboarding_button_skip">スキップ</string>
+    <string name="onboarding_button_continue">続ける</string>
+    <string name="onboarding_badge_premium">プレミアム</string>
+    <string name="onboarding_tile_title">スワイプひとつでタイマー開始</string>
+    <string name="onboarding_tile_message">Quick Timerのタイルをクイック設定に追加すれば、どの画面からでもカウントダウンを開始できます。</string>
+    <string name="onboarding_notification_title">アプリを開かずに操作</string>
+    <string name="onboarding_notification_message">通知から一時停止、再開、キャンセルができます。残り時間をいつでもひと目で確認できます。</string>
+    <string name="onboarding_floating_title">カウントダウンを常に表示</string>
+    <string name="onboarding_floating_message">料理中も読書中も動画を見ている間も、フローティングタイマーが最前面に表示されます。</string>
+    <string name="onboarding_sounds_title">好きな音で時間をお知らせ</string>
+    <string name="onboarding_sounds_message">スマートフォン内の好きな音や曲を選んで、時間になったときに再生できます。</string>
+    <string name="onboarding_sounds_sample">日曜の朝.mp3</string>
 </resources>

@@ -47,4 +47,17 @@
     <string name="error_cant_show_dialog">Si è verificato un errore. Riprova tra un momento.</string>
     <string name="error_cant_start_timer_service">Impossibile avviare il timer. Riprova tra un momento.</string>
     <string name="error_sound_import">Impossibile usare questo file audio. Provane un altro.</string>
+    <!--  Onboarding  -->
+    <string name="onboarding_button_skip">Salta</string>
+    <string name="onboarding_button_continue">Continua</string>
+    <string name="onboarding_badge_premium">Premium</string>
+    <string name="onboarding_tile_title">Avvia un timer con un gesto</string>
+    <string name="onboarding_tile_message">Aggiungi il riquadro di Quick Timer alle Impostazioni rapide e avvia un conto alla rovescia da qualsiasi schermata.</string>
+    <string name="onboarding_notification_title">Controllalo senza aprire l\'app</string>
+    <string name="onboarding_notification_message">Metti in pausa, riprendi o annulla direttamente dalla notifica. Il conto alla rovescia è sempre a portata d\'occhio.</string>
+    <string name="onboarding_floating_title">Il timer sempre in vista</string>
+    <string name="onboarding_floating_message">Un timer fluttuante resta in primo piano mentre cucini, leggi o guardi un video.</string>
+    <string name="onboarding_sounds_title">Concludi con il tuo suono</string>
+    <string name="onboarding_sounds_message">Scegli un suono o una canzone dal tuo telefono da riprodurre allo scadere del tempo.</string>
+    <string name="onboarding_sounds_sample">Domenica mattina.mp3</string>
 </resources>

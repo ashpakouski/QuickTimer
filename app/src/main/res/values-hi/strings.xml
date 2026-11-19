@@ -47,4 +47,17 @@
     <string name="error_cant_show_dialog">कुछ गड़बड़ हुई। कृपया थोड़ी देर में फिर कोशिश करें।</string>
     <string name="error_cant_start_timer_service">टाइमर शुरू नहीं हो सका। कृपया थोड़ी देर में फिर कोशिश करें।</string>
     <string name="error_sound_import">इस ऑडियो फ़ाइल का इस्तेमाल नहीं किया जा सकता. कोई दूसरी फ़ाइल आज़माएं.</string>
+    <!--  Onboarding  -->
+    <string name="onboarding_button_skip">छोड़ें</string>
+    <string name="onboarding_button_continue">जारी रखें</string>
+    <string name="onboarding_badge_premium">प्रीमियम</string>
+    <string name="onboarding_tile_title">एक स्वाइप में टाइमर शुरू करें</string>
+    <string name="onboarding_tile_message">Quick Timer टाइल को फटाफट सेटिंग में जोड़ें और किसी भी स्क्रीन से काउंटडाउन शुरू करें।</string>
+    <string name="onboarding_notification_title">ऐप खोले बिना कंट्रोल करें</string>
+    <string name="onboarding_notification_message">नोटिफ़िकेशन से ही टाइमर रोकें, जारी रखें या रद्द करें। काउंटडाउन हमेशा आपकी नज़र के सामने रहता है।</string>
+    <string name="onboarding_floating_title">काउंटडाउन हमेशा नज़र में</string>
+    <string name="onboarding_floating_message">खाना बनाते, पढ़ते या वीडियो देखते समय फ़्लोटिंग टाइमर सबसे ऊपर दिखता रहता है।</string>
+    <string name="onboarding_sounds_title">समय पूरा होने पर आपकी पसंद की धुन</string>
+    <string name="onboarding_sounds_message">समय पूरा होने पर बजाने के लिए अपने फ़ोन से कोई भी आवाज़ या गाना चुनें।</string>
+    <string name="onboarding_sounds_sample">रविवार की सुबह.mp3</string>
 </resources>

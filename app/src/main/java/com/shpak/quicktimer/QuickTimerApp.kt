@@ -33,6 +33,7 @@ import com.shpak.timer.core.TimerStore
 import com.shpak.timer.core.autoDismissRinging
 import com.shpak.timer.core.dispatchTimeUp
 import kotlinx.coroutines.MainScope
+import kotlinx.coroutines.launch
 
 class QuickTimerApp : Application(), TimerStoreOwner {
     private val applicationScope = MainScope()
@@ -59,6 +60,9 @@ class QuickTimerApp : Application(), TimerStoreOwner {
         Hub.addLazyInstance<AppUsageRepository> { DefaultAppUsageRepository(this) }
         Hub.addLazyInstance<AppReviewLauncher> { PlayAppReviewLauncher(this, analytics) }
         Hub.addLazyInstance<RemoteConfigRepository> { FirebaseRemoteConfigRepository() }
+        applicationScope.launch {
+            Hub.get<AppUsageRepository>().declareFirstInstallVersionCodeIfNull()
+        }
 
         timerStore.dispatchTimeUp(applicationScope, AndroidTimerClock)
         timerStore.autoDismissRinging(applicationScope)

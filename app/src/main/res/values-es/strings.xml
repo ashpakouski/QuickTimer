@@ -47,4 +47,17 @@
     <string name="error_cant_show_dialog">Algo salió mal. Vuelve a intentarlo en un momento.</string>
     <string name="error_cant_start_timer_service">No se pudo iniciar el temporizador. Vuelve a intentarlo en un momento.</string>
     <string name="error_sound_import">No se puede usar este archivo de audio. Prueba con otro.</string>
+    <!--  Onboarding  -->
+    <string name="onboarding_button_skip">Omitir</string>
+    <string name="onboarding_button_continue">Continuar</string>
+    <string name="onboarding_badge_premium">Premium</string>
+    <string name="onboarding_tile_title">Inicia un temporizador con un gesto</string>
+    <string name="onboarding_tile_message">Añade Quick Timer a Ajustes rápidos e inicia el temporizador desde cualquier pantalla.</string>
+    <string name="onboarding_notification_title">Contrólalo sin abrir la app</string>
+    <string name="onboarding_notification_message">Pausa, reanuda o cancela desde la notificación. Tu temporizador siempre está a un vistazo.</string>
+    <string name="onboarding_floating_title">El tiempo siempre a la vista</string>
+    <string name="onboarding_floating_message">Un temporizador flotante se mantiene visible mientras cocinas, lees o ves una serie.</string>
+    <string name="onboarding_sounds_title">Termina con tu propio sonido</string>
+    <string name="onboarding_sounds_message">Elige cualquier sonido o canción de tu teléfono para que suene cuando se acabe el tiempo.</string>
+    <string name="onboarding_sounds_sample">Domingo por la mañana.mp3</string>
 </resources>

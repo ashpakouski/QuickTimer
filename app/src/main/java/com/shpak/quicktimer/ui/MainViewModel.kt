@@ -8,6 +8,7 @@ import com.shpak.quicktimer.domain.analytics.AnalyticsEvent
 import com.shpak.quicktimer.domain.analytics.AnalyticsLogger
 import com.shpak.quicktimer.domain.appearance.AppearanceSettingsRepository
 import com.shpak.quicktimer.domain.onboarding.OnboardingRepository
+import com.shpak.quicktimer.domain.usage.AppUsageRepository
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
@@ -20,6 +21,7 @@ import kotlinx.coroutines.launch
 
 class MainViewModel(
     private val onboardingRepository: OnboardingRepository = Hub.get<OnboardingRepository>(),
+    private val appUsage: AppUsageRepository = Hub.get<AppUsageRepository>(),
     private val analytics: AnalyticsLogger = Hub.get<AnalyticsLogger>(),
     private val elapsedRealtime: () -> Long = SystemClock::elapsedRealtime,
     appearanceSettings: AppearanceSettingsRepository = Hub.get<AppearanceSettingsRepository>()
@@ -47,7 +49,7 @@ class MainViewModel(
 
     init {
         viewModelScope.launch {
-            _isOnboardingCompleted.value = onboardingRepository.isCompleted()
+            _isOnboardingCompleted.value = onboardingRepository.isCompleted() || appUsage.isOldUser()
         }
 
         logSplash()

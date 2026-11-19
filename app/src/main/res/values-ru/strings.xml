@@ -47,4 +47,17 @@
     <string name="error_cant_show_dialog">Что-то пошло не так. Повторите попытку чуть позже.</string>
     <string name="error_cant_start_timer_service">Не удалось запустить таймер. Повторите попытку чуть позже.</string>
     <string name="error_sound_import">Не удалось использовать этот аудиофайл. Попробуйте другой.</string>
+    <!--  Onboarding  -->
+    <string name="onboarding_button_skip">Пропустить</string>
+    <string name="onboarding_button_continue">Продолжить</string>
+    <string name="onboarding_badge_premium">Премиум</string>
+    <string name="onboarding_tile_title">Таймер одним свайпом</string>
+    <string name="onboarding_tile_message">Добавьте кнопку Quick Timer в панель быстрых настроек и запускайте отсчёт с любого экрана.</string>
+    <string name="onboarding_notification_title">Управляйте, не открывая приложение</string>
+    <string name="onboarding_notification_message">Ставьте на паузу, продолжайте или отменяйте прямо из уведомления. Отсчёт всегда перед глазами.</string>
+    <string name="onboarding_floating_title">Отсчёт всегда на виду</string>
+    <string name="onboarding_floating_message">Плавающий таймер остаётся поверх других окон, пока вы готовите, читаете или смотрите видео.</string>
+    <string name="onboarding_sounds_title">Любимый звук в финале</string>
+    <string name="onboarding_sounds_message">Выберите любой звук или песню на телефоне — они прозвучат, когда время выйдет.</string>
+    <string name="onboarding_sounds_sample">Воскресное утро.mp3</string>
 </resources>

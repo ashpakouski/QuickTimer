@@ -47,4 +47,17 @@
     <string name="error_cant_show_dialog">문제가 발생했습니다. 잠시 후 다시 시도하세요.</string>
     <string name="error_cant_start_timer_service">타이머를 시작할 수 없습니다. 잠시 후 다시 시도하세요.</string>
     <string name="error_sound_import">이 오디오 파일은 사용할 수 없습니다. 다른 파일을 선택해 보세요.</string>
+    <!--  Onboarding  -->
+    <string name="onboarding_button_skip">건너뛰기</string>
+    <string name="onboarding_button_continue">계속</string>
+    <string name="onboarding_badge_premium">프리미엄</string>
+    <string name="onboarding_tile_title">한 번의 스와이프로 타이머 시작</string>
+    <string name="onboarding_tile_message">빠른 설정에 Quick Timer 타일을 추가하고 어느 화면에서든 카운트다운을 시작하세요.</string>
+    <string name="onboarding_notification_title">앱을 열지 않고 바로 제어</string>
+    <string name="onboarding_notification_message">알림에서 바로 일시 정지, 계속, 취소할 수 있습니다. 남은 시간을 언제든 한눈에 확인하세요.</string>
+    <string name="onboarding_floating_title">카운트다운을 항상 화면에</string>
+    <string name="onboarding_floating_message">요리하거나 책을 읽거나 영상을 볼 때도 플로팅 타이머가 화면 위에 계속 표시됩니다.</string>
+    <string name="onboarding_sounds_title">원하는 소리로 마무리</string>
+    <string name="onboarding_sounds_message">휴대전화에 있는 소리나 노래를 골라 시간이 다 되면 재생하세요.</string>
+    <string name="onboarding_sounds_sample">일요일 아침.mp3</string>
 </resources>
