@@ -3,11 +3,10 @@ package com.shpak.quicktimer.data.review
 import android.app.Activity
 import android.content.Context
 import com.google.android.play.core.review.ReviewManagerFactory
-import com.google.android.play.core.ktx.launchReview
-import com.google.android.play.core.ktx.requestReview
 import com.shpak.quicktimer.domain.analytics.AnalyticsLogger
 import com.shpak.quicktimer.domain.review.AppReviewLauncher
 import kotlin.coroutines.cancellation.CancellationException
+import kotlinx.coroutines.tasks.await
 
 class PlayAppReviewLauncher(
     context: Context,
@@ -17,8 +16,8 @@ class PlayAppReviewLauncher(
 
     override suspend fun launch(activity: Activity): Boolean {
         return try {
-            val reviewInfo = reviewManager.requestReview()
-            reviewManager.launchReview(activity, reviewInfo)
+            val reviewInfo = reviewManager.requestReviewFlow().await()
+            reviewManager.launchReviewFlow(activity, reviewInfo).await()
             true
         } catch (exception: CancellationException) {
             throw exception
